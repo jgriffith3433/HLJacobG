@@ -1,0 +1,128 @@
+I am to describe the MVP for the first release an e-commerce system that supports multiple forms of payment, a shopping cart, discount codes and marketing efforts.
+
+
+1. Secure the domain
+- If budget allows, buy a domain that is user friendly without special characters and is easy to read and remember
+- I'll be using Route53 and I'll get a wildcard SSL certificate so I can have subdomains and everything is Secure
+- I'll set up a quick website to make sure the domain and SSL certificate work with AWS routing
+
+2. Depending on the regions we support will determine which payment processors we go with
+- I've worked with Stripe and Xsolla in the past, I would recommend them.
+- I'll research how to integrate paypal just in case we want to go that route but I would recommend not supporting paypal because of customer support and online scams.
+
+3. Marketing platforms
+- At this time, Google, TikTok and Facebook are easy to integrate and set up ads on.
+- I would set up an email domain and route with DNS servers to get that working.
+- Create a support@ or a sales@ email that would be the main point of contact for purchases and ads
+- Set up an analytics platform so we can get feedback on our marketing efforts. Depending on the outreach and budget would determine which platform to use.
+
+Implementation:
+I'll create a no SQL database like MongoDB. Scaffold user login, shopping cart, discount codes, products..
+
+Something really simple like:
+Users
+- UserId
+- Email
+- HashedPassword
+- PhoneNumber
+- StripeIntegrationToken
+- PaypalIntegrationToken
+- XsollaIntegrationToken
+- Verified
+
+Purchases
+- PurchaseId
+- UserId
+- ProductId
+- Amount
+- ReceiptId
+
+Products
+- ProductId
+- AmountUSD
+- ProductName
+- ProductDescription
+- ProductCategory
+
+UserCart
+- UserCartId
+- UserId
+- ProductId
+
+DiscountCodes
+- DiscountCodeId
+- ProductId
+- DiscountPercentage
+or
+- DiscountAmount
+- ValidTilDate
+
+Then in the front end I would create a FastAPI, Python, nginx, docker, React system
+
+Route the database to the MongoDB via an API layer
+Route the front end calls to server python routes
+
+The user would be logged in via secure cookie and we would lookup the user based on that token
+
+
+Here would be some of the GET routes:
+/
+- landing page
+/products
+- list all product including option to put in cart
+/product/{id}
+- list details of the product including option to put in cart and similar products
+/account
+- list account details, purchases
+
+Here would be some of the website POST routes:
+/cart/add/{id}
+- add a product to cart
+/cart/clear
+- clear cart
+
+Here would be some backend functions to an admin can manage products
+/admin GET
+- list admin top level routings (products, users, discounts, etc)
+/admin/products
+- list all products for the admin to manage with search
+/admin/product/{id}
+- change product description, price
+/admin/discounts
+- list all discount codes
+/admin/discounts/add
+- form for adding discount code, linking to product
+/admin/discount/{id}
+- discountinue discount manually
+/admin/users
+- list users with search
+/admin/user/{id}
+- manage users like support requests, verification, product fulfillment issues
+
+/admin/tickets
+- list all open tickets
+/admin/ticket/{id}
+- support request info for a support technician
+
+
+
+With this MVP and deliverable I would communicate to the project manager which items would be blockers and how long it would take to put together.
+We need to know, localization regions to support, regions to support for payment processing, copy for all products.
+
+Here would be my order.
+1. Secure domain (major blocker)
+2. Set up email (major blocker)
+3. Set up Stripe (major blocker)
+4. Set up basic website with SSL
+5. Set up page to prove Stripe payment works (medium block risk)
+6. Set up user login
+7. Set up product pages
+8. Set up landng home page
+9. Give status update and ask for copy for all products, pages.
+10. Set up marketing platforms. Facebook, Google (Youtube), TikTok etc
+11. Set up analytics plugins with marketing platforms
+12. Set up discount codes
+13. Run a test campaign with a discount code
+14. Run an end to end test from ad to bought product
+15. Test on all devices. Android (different screen sizes), iOS (safari, chrome), Windows (Edge, Firefox, Chrome), Mac (Chrome, Safari)
+16. MVP with a full report of work ahead

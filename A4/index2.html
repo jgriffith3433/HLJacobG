@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Insects</title>
+    <style>
+        canvas.dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <canvas class="dots">Your browser does not support canvas.</canvas>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js'></script>
+    <script>
+    $(document).ready(function () {
+        var canvas = $('canvas.dots');
+        var context = canvas[0].getContext('2d');
+        var canvasWidth = canvas.width();
+        var canvasHeight = canvas.height();
+        canvas.attr({ height: canvasHeight, width: canvasWidth });
+
+        var dots = [];
+        const getRandomFloat = (min, max) => Math.random() * (max - min) + min;
+        const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min)) + min;
+
+        function getRandomPosition() {
+            var x = getRandomFloat(0, canvasWidth);
+            var y = getRandomFloat(0, canvasHeight);
+            return {
+                x: x,
+                y: y
+            }
+        }
+
+        function getRandomNormalizedDirection() {
+            var x = getRandomFloat(-1, 1);
+            var y = getRandomFloat(-1, 1);
+            return {
+                x: x,
+                y: y
+            }
+        }
+
+        function spawnDots() {
+            var numRows = 50;
+            var numCols = 50;
+            var colors = ['#000000', '#000011'];
+            var directions = ['+', '-'];
+            
+            var xMargin = 10;
+            var yMargin = 10;
+
+            var dotRadius = 2;
+            for (var i = 0; i < numRows; i++) {
+                for (var j = 0; j < numCols; j++) {
+                var randomPosition = getRandomPosition();
+                var randomDirection = getRandomNormalizedDirection();
+
+                var color = colors[Math.floor(Math.random() * colors.length)];
+
+                var dot = {
+                    x: randomPosition.x,
+                    y: randomPosition.y,
+                    direction: randomDirection,
+                    speed: 2,
+                    radius: dotRadius,
+                    color: color,
+                };
+
+                dots.push(dot);
+                    drawDot(dot);
+                }
+            }
+        }
+
+        function renderDots() {
+            context.clearRect(0, 0, canvasWidth, canvasHeight);
+            
+            for (i = 0; i < dots.length; i++) {
+                moveDot(dots[i]);
+                drawDot(dots[i]);
+                if (getRandomInt(1, 20) > 19) {
+                    recalculateDot(dots[i]);
+                }
+            }
+            
+            window.requestAnimationFrame(renderDots);
+        }
+
+        function moveDot(dot) {
+            dot.x += dot.direction.x * dot.speed;
+            dot.y += dot.direction.y * dot.speed;
+        }
+
+        function drawDot(dot) {
+            context.globalAlpha = 0.9;
+            context.beginPath();
+            context.arc(dot.x, dot.y, dot.radius, 0, 2 * Math.PI, false);
+            context.fillStyle = dot.color;
+            context.fill();
+        }
+
+        function recalculateDot(dot) {
+            var dir = getRandomNormalizedDirection();
+            dot.direction = dir;
+        }
+
+        spawnDots();
+
+        window.requestAnimationFrame(renderDots);
+    });
+    </script>
+</body>
+</html>

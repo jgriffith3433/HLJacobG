@@ -1,0 +1,8 @@
+This question needs the total number of squares in the diagram. It looks like it's an area compression problem working backwards to find the amount of unique squares that can fit in an area.
+
+For this problem I will quickly write the function as described before taking a step back to see how this problem would scale.
+
+The problem wanted a single function but I made a class with a constructor and function
+
+I understood the problem after I visualized the squares and saw the pattern of area * area to define squares
+I'll write test cases to make sure

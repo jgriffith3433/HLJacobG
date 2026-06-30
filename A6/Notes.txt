@@ -1,0 +1,13 @@
+If you have a database that is getting overloaded with a large number of requests per second, how would you generally diagnose and fix the issue?
+
+Very first thing I'm making sure that no user is blocked from being able to use the platform. If they are I'm scaling the machine that the database is on so it doesn't
+deny any service.
+
+From there I'm going to look at which are the most egregious calls.
+If it's bot spam then I'll make sure CloudFlare is working.
+With web development sometimes retry logic is the culrpit, I'll simulate the same conditions as the user and once I can reproduce the issue I'll talk to a PM.
+If it's a bad implementation of an API calling too many database calls then I'm looking at the back end code.
+If the backend code has an obvious mistake and we can get the website healthy again I'll hotfix and deploy the backend API.
+
+
+Once the problem is fixed I can scale the server back down to reduce cost, verify everything is working normally and give a full report.

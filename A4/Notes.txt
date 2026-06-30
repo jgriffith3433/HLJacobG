@@ -1,0 +1,89 @@
+The ask is to create a boid system to simulate a flying insect swarm.
+
+It specifically mentions not fish or birds. The difference in my mind is that birds or fish flow gracefully where as insects seem more random to the human eye, but it isn't
+until you zoom out and identify the behavior can you understand their patterns.
+
+I suppose I'll go ahead and do that, I'll watch a few videos on youtube on different swarm behaviors.
+
+Look at this one at at 3:30, it looks like a tiled sprite with about 60 frames running at 30fps
+https://youtu.be/sDZa3h5NFUc?t=217
+
+Some bees are moving diagonally left, some are moving diagonally right, and they are in a vortex or helix like structure as well with some swaying up and down.
+They also run into each other. They look agitated.
+
+This next reference video I watched from 10:00 to 13:00. 
+https://youtu.be/1ldDYicrLPA?t=609
+While it mainly focuses on birds, it treated the problem with no assumptions. Here's what I gathered.
+Birds in the swarm communicate with about 7 other birds give or take. Irrespective of distance.
+
+They spoke on density and how they are flowing in and out. This is probably a natural byproduct of their communication style and flying instincts rather than a coordinated
+attempt to amass and disperse.
+
+Good to know, now lets look at insects again.
+
+This is a good visual reference if we wanted mayflies.
+Look how they form groups here at 0:35
+https://youtu.be/grZGE0udIO8?t=35
+
+and later in the video around 1:00
+I see 3-4 groups. They do an elipses form, each group looks like they are a cluster of 8 other smaller groups of mayflies.
+They vibrate almost at 100bpm? If I were to imagine a waltz. And sometimes the larger groups break apart, almost as if it is an illusion of them swarming in a group.
+They also swing off of each other, as if influenced by their mass if you can imagine a planetary system but the time sped up dramatically.
+
+
+So what I gathered from this video is that you want to create the illusion of groups and allow for breaking apart and forming other groups, and have individual insects be able
+to influence the shape of a group by their trajectory.
+
+That is, if you were to try to make your insect swarm look like mayflies.
+
+
+Let's look at one more insect video:
+https://youtu.be/YgOYLDf5Wv8?t=198
+
+So this one is also interesting, he moves the bees from the tree to the box and explains how the bees that "know where the queen are" are flapping their wings
+signalling to the other bees that they need to relocate. You can see them following eachother into the box.
+
+The bees that are left on the tree, the guy says on the video, will eventually get the signal and migrate.
+You can also see the same stretched elipses/helix pattern here https://youtu.be/YgOYLDf5Wv8?t=211
+And in some light they look more like individual vortexes as they are attempting to get back to the branch.
+
+You can't really see the individual decisions of the bees to go to the roof of the car they just collectively do so.
+
+
+
+
+I'll create a html page with an embedded javascript that should hopefully run the HTML canvas locally to showcase this behavior.
+
+To save time, I'll use this as a quick-start to get dots on the page and then I'll clean up the code and start creating the insect swarm like behavior.
+
+https://www.seancdavis.com/posts/animated-dot-background-canvas/
+
+
+Looking at this template, it creates a table of dots. Gives them random colors, directions and speeds.
+Pushed the dots to an array, defines the tick function as moveDot with window.requestAnimationFrame recursive calls.
+It creates a bounding box and flips the direction of movement for the dots by setting xMove and yMove as "+" or "-".
+
+Everything in this template besides the bounding box and movement direction looks good to me, I'll create an index.html with the bounding box and movement stripped out and clean
+up the code. I'll then remove all of the colors and we will rework the movement so it behaves more "swarm-like".
+
+I'll create index1.html, index2.html and so on to show the iterations.
+
+
+
+index1.html
+- vastly simplified the creation of the dots.
+
+index2.html
+- created helper functions
+- separated the idea of spawning, rendering, and movement calculation
+- removed direction flipping based on position (bounding box)
+- only 2 colors so the dots look like insects black and almost black
+
+index3.html
+- used inverse of t, clamping, ping pong and maginute damping based on distance to give the effect of insects.
+
+
+index.html
+- final, it looks close to what I imagined. If I were to spend more time on this I would make the insects fly around more.
+- I also thought about making them react to the mouse position as well or adding controls so you can fly them around.
+- In my opinion they look like gnats.

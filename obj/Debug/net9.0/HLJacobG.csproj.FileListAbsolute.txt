@@ -1,0 +1,14 @@
+C:\Projects\HLJacobG\obj\Debug\net9.0\HLJacobG.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\HLJacobG\obj\Debug\net9.0\HLJacobG.AssemblyInfoInputs.cache
+C:\Projects\HLJacobG\obj\Debug\net9.0\HLJacobG.AssemblyInfo.cs
+C:\Projects\HLJacobG\obj\Debug\net9.0\HLJacobG.csproj.CoreCompileInputs.cache
+C:\Projects\HLJacobG\bin\Debug\net9.0\HLJacobG.exe
+C:\Projects\HLJacobG\bin\Debug\net9.0\HLJacobG.deps.json
+C:\Projects\HLJacobG\bin\Debug\net9.0\HLJacobG.runtimeconfig.json
+C:\Projects\HLJacobG\bin\Debug\net9.0\HLJacobG.dll
+C:\Projects\HLJacobG\bin\Debug\net9.0\HLJacobG.pdb
+C:\Projects\HLJacobG\obj\Debug\net9.0\HLJacobG.dll
+C:\Projects\HLJacobG\obj\Debug\net9.0\refint\HLJacobG.dll
+C:\Projects\HLJacobG\obj\Debug\net9.0\HLJacobG.pdb
+C:\Projects\HLJacobG\obj\Debug\net9.0\HLJacobG.genruntimeconfig.cache
+C:\Projects\HLJacobG\obj\Debug\net9.0\ref\HLJacobG.dll

@@ -1,0 +1,159 @@
+// I'll use c# as it's my strongest language. This hopefully will show you how I approach problems and how I think.
+
+// I'll use only reference material and I'll turn off autocompletion.
+
+
+// https://stackoverflow.com/questions/79717434/how-to-disable-ai-autocomplete-in-vs-code
+// okay I added "chat.disableAIFeatures": true to the settings.json and that disabled auto complete and the chat window in vscode
+
+
+
+// project is scaffolded, can be ran with dotnet run all in vscode terminal
+
+PS C:\Projects\HLJacobG> dotnet run
+Couldn't find a project to run. Ensure a project exists in C:\Projects\HLJacobG, or pass the path to the project using --project.
+PS C:\Projects\HLJacobG> dotnet new -t console
+No templates or subcommands found matching: '-t'.
+Did you mean one of the following templates?
+   dotnet new sln
+   dotnet new web
+   dotnet new mvc
+   dotnet new wpf
+Did you mean one of the following subcommands?
+   dotnet new list
+
+To list installed templates similar to '-t', run:
+   dotnet new list -t
+To search for the templates on NuGet.org, run:
+   dotnet new search -t
+
+
+For details on the exit code, refer to https://aka.ms/templating-exit-codes#103
+PS C:\Projects\HLJacobG> dotnet --version
+9.0.310
+PS C:\Projects\HLJacobG> dotnet new console --use-program-main
+Creating this template will make changes to existing files:
+  Overwrite   ./Program.cs
+
+To create the template anyway, run the command with '--force' option:
+   dotnet new console --use-program-main --force
+
+
+For details on the exit code, refer to https://aka.ms/templating-exit-codes#73
+PS C:\Projects\HLJacobG> dotnet new console --use-program-main --force
+The template "Console App" was created successfully.
+
+Processing post-creation actions...
+Restoring C:\Projects\HLJacobG\HLJacobG.csproj:
+Restore succeeded.
+
+
+PS C:\Projects\HLJacobG> 
+PS C:\Projects\HLJacobG> 
+PS C:\Projects\HLJacobG> dotnet run
+C:\Projects\HLJacobG\A1\Sphere.cs(62,14): error CS1106: Extension method must be defined in a non-generic static class
+
+The build failed. Fix the build errors and run again.
+PS C:\Projects\HLJacobG> dotnet run
+C:\Projects\HLJacobG\A1\Sphere.cs(36,18): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(36,41): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(37,18): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(37,41): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(38,18): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(38,41): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(49,18): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(49,41): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(50,18): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(50,41): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(51,18): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(51,41): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(29,18): warning CS8618: Non-nullable field 'Center' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+C:\Projects\HLJacobG\Program.cs(19,25): error CS0246: The type or namespace name 'Test2' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(22,25): error CS0246: The type or namespace name 'Test3' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(25,25): error CS0246: The type or namespace name 'Test4' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(28,25): error CS0246: The type or namespace name 'Test5' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(31,25): error CS0246: The type or namespace name 'Test6' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(38,9): error CS0127: Since 'Program.Main(string[])' returns void, a return keyword must not be followed by an object expression
+
+The build failed. Fix the build errors and run again.
+PS C:\Projects\HLJacobG> dotnet run
+C:\Projects\HLJacobG\Program.cs(19,25): error CS0246: The type or namespace name 'Test2' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(22,25): error CS0246: The type or namespace name 'Test3' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(25,25): error CS0246: The type or namespace name 'Test4' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(28,25): error CS0246: The type or namespace name 'Test5' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(31,25): error CS0246: The type or namespace name 'Test6' could not be found (are you missing a using directive or an assembly reference?)
+C:\Projects\HLJacobG\Program.cs(38,9): error CS0127: Since 'Program.Main(string[])' returns void, a return keyword must not be followed by an object expression
+C:\Projects\HLJacobG\A1\Sphere.cs(49,18): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(49,41): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(50,18): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(50,41): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(51,18): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(51,41): error CS0103: The name 'point' does not exist in the current context
+C:\Projects\HLJacobG\A1\Sphere.cs(29,18): warning CS8618: Non-nullable field 'Center' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+
+The build failed. Fix the build errors and run again.
+PS C:\Projects\HLJacobG> dotnet run
+C:\Projects\HLJacobG\A1\Sphere.cs(29,18): warning CS8618: Non-nullable field 'Center' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+C:\Projects\HLJacobG\Program.cs(38,9): error CS0127: Since 'Program.Main(string[])' returns void, a return keyword must not be followed by an object expression
+
+The build failed. Fix the build errors and run again.
+PS C:\Projects\HLJacobG> dotnet run
+C:\Projects\HLJacobG\Program.cs(38,9): error CS0127: Since 'Program.Main(string[])' returns void, a return keyword must not be followed by an object expression
+
+The build failed. Fix the build errors and run again.
+PS C:\Projects\HLJacobG> dotnet run
+Test cases
+=====================
+Test 1
+=====================
+=====================
+Test Pass
+True
+=====================
+=====================
+Test 2
+=====================
+=====================
+Test Pass
+True
+=====================
+=====================
+Test 3
+=====================
+=====================
+Test Pass
+True
+=====================
+=====================
+Test 4
+=====================
+=====================
+Test Pass
+True
+=====================
+=====================
+Test 5
+=====================
+=====================
+Test Pass
+True
+=====================
+=====================
+Test 6
+=====================
+=====================
+Test Pass
+True
+=====================
+Tests finished
+
+PS C:\Projects\HLJacobG> 
+
+
+
+I set up 4 test cases for the sphere question, upon running the tests I found my function is working correctly.
+
+Normally I would do asserts but the boolean test plan is working for this.
+
+
+Now I need to answer each question and write test cases up to 6

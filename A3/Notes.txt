@@ -1,0 +1,255 @@
+This problem calls for a microservice architecture to support users being able to:
+
+1. Create and log in to their account
+2. Follow other users
+3. Post content (text, images, videos)
+4. View content
+5. Interact with content (like, share with other users)
+
+It's specifically interested in how to maintain scalability how to separate the data storage from the service layer.
+
+I will describe how I would approach this problem.
+
+Let's first talk about the database structure.
+
+Users need linking to other users, and linking to content, and interactions.
+
+For simplicity we will only support 1 OAuth type and normal email password and we will enable privilege on the user level instead of groups. But in a production setup I could see privilege groups
+
+Users
+- UserId
+- OAuth type
+- OAuth token
+- OAuth refresh token
+- Email
+- VerifiedEmail
+- RecoveryEmail
+- RecoveryPhoneNumber
+- HashedPassword
+- Privilege
+- DateCreated
+- DateLastLoggedIn
+- etc
+
+Another thing to keep in mind is there are certain rules in each state or part of the world that may want systems to handle user information differently. This is something I would bring up with a PM.
+
+
+A content post is a link between a user and text with optional attachments. I'm adding ViewCount here to keep the database lookups lower.
+
+ContentPost
+- ContentPostId
+- UserId
+- ContentText
+- DateCreated
+- ViewCount
+
+In order to allow a user to post images, audio or video we create a middle layer between a content post and an S3
+
+ContentPostAttachment
+- ContentPostAttachmentId
+- ContentPostId
+- ContentPostAttachmentS3Link
+
+This can get even more complicated if we wanted to allow the user to limit which users can see their posts, privacy, groups etc. For simplicity we will assume not, but at this point I would talk
+to a producer or PM so I could design the system with future plans in mind.
+
+I would create a S3 bucket for Content post attachments and I would create a service layer to be the middleman to request authenticated links to posts and their attachments.
+
+    [Website]
+        |
+[Authenticated User]
+        |
+  [Service Layer]
+        |
+   [S3 bucket]
+        |
+  [Content link]
+
+S3 is already a scalable CDN.
+
+
+Allowing a user to view Content posts.
+There's a few ways I'm thinking about this, and it really would depend on the type of social platform.
+
+I'm thinking about creating a "Feed" of content posts for a user, and upon going to the website they would "refresh" their feed.
+
+This would be a many to many that connects posts to users. There would be a refresh operation that fills this for the user after they log in (or refresh manually)
+This would be the bread and butter of the social platform. The algorithm of the posts would be based on user engagement and retention.
+We could do a simple "Seen" boolean and filter the UserContentPostFeed based on that flag.
+
+UserContentPostFeed
+- UserContentPostFeedId
+- ContentPostFeedId
+- UserId
+- Seen
+
+And this would be the content post feed, it's user agnostic at this level
+
+ContentPostFeed
+- ContentPostFeedId
+- ContentPostId
+
+
+It's unclear if this layer is necessary or if the UserContentPostFeed could join directly with ContentPosts, but this could provide a way of slowly rolling out posts or even
+making posts region based. So ContentPostFeed could look like this too.
+
+
+ContentPostFeed
+- ContentPostFeedId
+- ContentPostId
+- Region
+- Restrictions
+- etc
+
+
+These tables would be very large. We would need to make sure to scale this properly and have jobs that keep these tables as small as possible.
+We could create database "Views" based on certain filters like "Seen", "Region", "Restrictions" and archive the data based on day.
+
+Admittedly I've never had to support a database at this scale so I'm sure there is a lot I do not know but this would be how I would start based on these requirements.
+
+
+Lastly, let's look at the interactions with posts. We need to be able to like and share.
+
+UserContentPostInteractions
+- UserContentPostInteractionId
+- ContentPostFeedId
+- InteractionType (integer enum)
+
+I chose ContentPostFeedId over UserContentPostFeedId for faster lookup. If we used UserContentPostFeedId we'd have to look up the ContentPostFeed by Id which would be an extra database call
+Interaction as an int enum, could scale for other interaction types. We will say 0 for "like" and 1 for "share".
+The share operation would just generate a link and we would just mark it in the database as a log that the user shared that specific post. Requirements for what sharing would look like would change
+this implementation so I would need to talk to a PM at this time before committing to this structure.
+
+Following users, many-to-many
+
+UserFollowing
+- UserFollowingId
+- UserId
+- FollowingUserId
+
+
+Okay this would end the first pass of the database structure, here it is with the types defined as well
+
+
+Users
+- UserId (string guid identity)
+- OAuth type (integer enum)
+- OAuth token (string)
+- OAuth refresh token (string)
+- Email (string)
+- VerifiedEmail (boolean)
+- RecoveryEmail (string)
+- RecoveryPhoneNumber (string)
+- HashedPassword (string)
+- Privilege (integer enum)
+- DateCreated (date)
+- DateLastLoggedIn (date)
+
+ContentPost
+- ContentPostId (string guid identity)
+- UserId (string guid identity)
+- ContentText (string)
+- DateCreated (date)
+- ViewCount (integer)
+
+ContentPostAttachment
+- ContentPostAttachmentId (string guid identity)
+- ContentPostId (string guid identity)
+- ContentPostAttachmentS3Link (string)
+
+UserContentPostFeed
+- UserContentPostFeedId (string guid identity)
+- ContentPostFeedId (string guid identity)
+- UserId (string guid identity)
+- Seen (boolean)
+
+ContentPostFeed
+- ContentPostFeedId (string guid identity)
+- ContentPostId (string guid identity)
+- Region (integer enum)
+- Restrictions (short bitwise flags)
+
+UserContentPostInteractions
+- UserContentPostInteractionId (string guid identity)
+- ContentPostFeedId (string guid identity)
+- InteractionType (integer enum)
+
+UserFollowing
+- UserFollowingId (string guid identity)
+- UserId (string guid identity)
+- FollowingUserId (string guid identity)
+
+
+Maybe the string guid for Ids would be a bad call because it may slow down datbase lookups,but I'm just worried about the integers hitting the cieling.
+I've never had to work with a database the size of a social media platform so this would be a unique challenge for me. I would communicate this to the PM.
+
+
+Next I would look at creating the individual microservices for each of the following operations.
+Account operations
+1. Register account
+2. Login to account
+3. Forgot password
+4. Set phone number
+5. Verify email
+
+User operations
+1. Follow other users
+2. Post Content
+3. Post Content Attachment Upload
+
+Feed operations
+1. View content feed
+2. Refresh feed
+3. Like post
+4. Share post
+
+
+There would be a LOT more operations that would need to be defined even at this early stage. For instance, removing an attachment to a post. Undoing "likes" or "shares".
+Account level operations would require a lot of work to make sure the OAuth is implemented correctly, adhering to Apple's terms of service as well requires allowing
+Apple account as one of the OAuth providers. Bot detection. Making sure emails don't go to spam for verification.
+I would put this behind CloudFlare as well which solves a lot of these problems right out of the box in AWS.
+Azure functions work as well, just depends on which cloud provider we choose, I have more experience with AWS.
+
+
+Each one of these operations could be a Lambda function and sit on AWS, they'd be headless and region scaling.
+To make sure we have 100% uptime we could make sure to version each function and do slow rollouts. We could have an internal version of the social platform that mimics the
+same network conditions as well.
+
+Register account -> Users table
+- Backend function to send email to user for verification
+
+Login account -> Users table with OAuth callback if needed
+- Check if email verified
+- If new account, give FTUE
+
+Forgot password, set phone number, verify email all would be straight forward and would have their own headless functions as well
+
+Follow other user -> UserFollowing table
+- Backend would auto refresh users feed
+
+Post content -> Make a new ContentPost
+- Backend function would slowly rollout the content using the middle join table UserContentPostFeed
+
+Post content attachment upload -> Request a secure upload path to S3, upload and handle errors client side
+- Client side state based so you can post once upload is finished.
+- Allow for removing the attachment as well
+
+View content feed
+- Provides about 10 posts, rate limited for the user.
+- Backend function for removing "Seen" posts from the user's feed.
+
+Refresh Feed
+- Upon login, following another user, manual refresh of feed, liking posts, engagement. We run an operation to give the user a new feed of posts.
+
+Like/Share post
+- Add to UserContentPostInteractions table for that user and post
+
+
+There's more we can do here. I would get this implemented as fast as we could so we have an MVP of the product and we could decide as a team how to solve technical challenges,
+future proofing decisions, and do further research as to how to make this scale even better.
+
+This most important thing at this stage would be making sure any future changes are possible and we are not too locked into one paradigm. Migrations would have to be thought of ahead of time.
+Versioning of functions and looking at more battle tested solutions would also help in determining the best path forward.
+
+
+I hope this shows how I would go about developing such a platform. If you'd like to go into more details let me know!

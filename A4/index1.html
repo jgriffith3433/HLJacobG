@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Insects</title>
+    <style>
+        canvas.dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <canvas class="dots">Your browser does not support canvas.</canvas>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js'></script>
+    <script>
+    $(document).ready(function () {
+        var numRows = 5;
+        var numCols = 10;
+        var colors = ['#F03C69', '#FFCD32', '#2BAD5D', '#2ABABF', '#CDDC28', '#B91E8C'];
+        var directions = ['+', '-'];
+        var speeds = [0.5, 1, 1.5, 2, 2.5, 3, 3.5];
+
+        var canvas = $('canvas.dots');
+        var context = canvas[0].getContext('2d');
+        var canvasWidth = canvas.width();
+        var canvasHeight = canvas.height();
+        canvas.attr({ height: canvasHeight, width: canvasWidth });
+
+        var dotDiameter = 10;
+        var xMargin = 10;
+        var yMargin = 10;
+
+        // Start with an empty array of dots.
+        var dots = [];
+
+        var dotRadius = dotDiameter * 0.5;
+
+        for (var i = 0; i < numRows; i++) {
+            for (var j = 0; j < numCols; j++) {
+            var x = j * xMargin + dotRadius;
+            var y = i * yMargin + dotRadius;
+
+            var color = colors[Math.floor(Math.random() * colors.length)];
+            var xMove = directions[Math.floor(Math.random() * directions.length)];
+            var yMove = directions[Math.floor(Math.random() * directions.length)];
+            var speed = speeds[Math.floor(Math.random() * speeds.length)];
+
+            var dot = {
+                x: x,
+                y: y,
+                radius: dotRadius,
+                xMove: xMove,
+                yMove: yMove,
+                color: color,
+                speed: speed
+            };
+
+            dots.push(dot);
+                drawDot(dot);
+            }
+        }
+
+        for (i = 0; i < dots.length; i++) {
+            drawDot(dots[i]);
+        };
+
+        window.requestAnimationFrame(moveDot);
+
+        function moveDot() {
+            context.clearRect(0, 0, canvasWidth, canvasHeight);
+
+            for (i = 0; i < dots.length; i++) {
+                if (dots[i].xMove == '+') {
+                    dots[i].x += dots[i].speed;
+                }
+                else {
+                    dots[i].x -= dots[i].speed;
+                }
+                if (dots[i].yMove == '+') {
+                    dots[i].y += dots[i].speed;
+                }
+                else {
+                    dots[i].y -= dots[i].speed;
+                }
+
+                drawDot(dots[i]);
+
+                if (dots[i].x + dots[i].radius >= canvasWidth) {
+                    dots[i].xMove = '-';
+                }
+                if (dots[i].x - dots[i].radius <= 0) {
+                    dots[i].xMove = '+';
+                }
+                if (dots[i].y + dots[i].radius >= canvasHeight) {
+                    dots[i].yMove = '-';
+                }
+                if (dots[i].y - dots[i].radius <= 0) {
+                    dots[i].yMove = '+';
+                }
+            }
+
+            window.requestAnimationFrame(moveDot);
+        }
+
+        function drawDot(dot) {
+            context.globalAlpha = 0.9;
+            context.beginPath();
+            context.arc(dot.x, dot.y, dot.radius, 0, 2 * Math.PI, false);
+            context.fillStyle = dot.color;
+            context.fill();
+        }
+    });
+    </script>
+</body>
+</html>
